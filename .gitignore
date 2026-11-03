@@ -1,0 +1,19 @@
+# Entorno virtual
+.venv/
+
+# Datos: caché de FastF1 y parquet (se regeneran, pesan mucho)
+data/*
+!data/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secretos
+.env
+
+# Documentos personales
+*.pdf
