@@ -57,6 +57,13 @@ def test_wet_race_is_removed_entirely():
     assert len(out) == 9                       # 10 vueltas menos la primera
 
 
+def test_rain_outside_race_window_does_not_count():
+    # las vueltas van de 0 a 1000 s; llueve solo a los 2000 s (después de la carrera), como en Spielberg
+    weather = make_weather()
+    weather = pd.concat([weather, weather.iloc[[0]].assign(Time=2000.0, Rainfall=True)])
+    assert wet_races(make_laps(), weather) == set()
+
+
 def test_track_temp_uses_nearest_measurement():
     laps = make_laps(10)                       # Time = 100, 200, ..., 1000
     out = add_track_temp(laps, make_weather())

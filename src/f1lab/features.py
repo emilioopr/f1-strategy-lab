@@ -18,8 +18,14 @@ def load(con):
 
 
 def wet_races(laps, weather):
-    """Carreras (year, round) con lluvia en algún momento o con algún neumático de mojado."""
-    rain = weather.loc[weather['Rainfall'] == True, ['year', 'round']]
+    """Carreras (year, round) con lluvia DURANTE la carrera o con algún neumático de mojado.
+
+    weather_data cubre toda la sesión, también la previa: en Spielberg 2023 y 2024 solo llovió antes de la
+    salida. Por eso solo cuentan las mediciones entre el inicio de la primera vuelta y el final de la última.
+    """
+    window = laps.groupby(['year', 'round']).agg(t0=('LapStartTime', 'min'), t1=('Time', 'max'))
+    w = weather.join(window, on=['year', 'round'])
+    rain = w.loc[(w['Rainfall'] == True) & w['Time'].between(w['t0'], w['t1']), ['year', 'round']]
     wet_tyres = laps.loc[laps['Compound'].isin(['INTERMEDIATE', 'WET']), ['year', 'round']]
     return set(map(tuple, pd.concat([rain, wet_tyres]).drop_duplicates().to_numpy()))
 
