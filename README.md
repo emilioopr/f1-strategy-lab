@@ -18,7 +18,7 @@ La caché de FastF1 se guarda en `data/cache` (fuera de git). La primera carga d
 ```powershell
 $env:PYTHONPATH = "src"
 python -m f1lab.ingest 2023 2024   # descarga las carreras a data/f1.duckdb (~1 min por carrera la primera vez)
-python -m pytest                   # tests de limpieza, modelo y simulador
+python -m pytest                   # tests de comparador, limpieza, modelo y simulador
 ```
 
 ## Estado
@@ -26,7 +26,7 @@ python -m pytest                   # tests de limpieza, modelo y simulador
 | Fase | Estado | Dónde |
 |---|---|---|
 | 0 · Entorno y exploración | ✅ | `notebooks/00_exploracion.ipynb` |
-| 1 · Comparador de vueltas | 🟡 notebook hecho; falta pasarlo a `telemetry.py` con tests | `notebooks/01_comparador.ipynb` |
+| 1 · Comparador de vueltas | ✅ | `src/f1lab/telemetry.py` (`compare_laps`), `notebooks/01_comparador.ipynb` |
 | 2 · Datos y modelo de degradación | ✅ (versión lineal, ver Limitaciones) | `src/f1lab/{ingest,features,degradation}.py`, `notebooks/02_degradacion.ipynb` |
 | 3 · Simulador de estrategias | ✅ | `src/f1lab/simulator.py`, `notebooks/03_simulador.ipynb` |
 | 4–7 · API, agente, AWS, documentación | ⬜ | |
